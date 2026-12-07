@@ -1,6 +1,28 @@
 /* 새벽 두 시의 주파수 — 사건 데이터
    조건 문자열: "ev:id" 증거 보유, "f:flag" 플래그, "ch:n" n장 이상, "chmax:n" n장 이하, "brk:sid" 해당 증언 격파 */
-window.CASE = {
+(window.CASES = window.CASES || []).push({
+id: "dawn",
+no: "CASE 01",
+title: "새벽 두 시의 주파수",
+place: "2026. 12. 7. · 서울 마포 · 한강FM",
+tagline: "첫눈 내리는 새벽, 생방송 도중 숨진 라디오 DJ. 수만 명이 들은 그의 마지막 목소리는 정말 마지막이었을까.",
+meta: "챕터 3개 · 1~2시간 · 용의자 4명",
+saveKey: "dawn937-save-v1",
+lamp: "ON AIR",
+start: { min: 190, loc: "studio", sus: "seo" },
+theme: { bg:"#1f1218", bg2:"#2a1820", bg3:"#38212c", line:"#55344a", line2:"#3b2531", ink:"#f4ebe8", mute:"#bba5ae", dim:"#8a7280",
+  ice:"#a9dcec", ice2:"#6fb6cf", hot:"#ffab98", deep:"#150b10", hover:"#4a2b3a", sel:"#2f4a57", tint:"#2c2a35", lock:"#24151c", on:"#1a1016" },
+retort: {
+  seo: ["그게 지금 무슨 상관입니까, 경위님.", "PD한테 그런 걸 들이밀어 봐야 소용없어요. 바쁜 사람입니다."],
+  ha: ["그걸로 뭘 말하고 싶으신 건데요?", "…그게 제 말이랑 무슨 상관이에요."],
+  choi: ["허, 그건 제 말이랑 아무 상관 없는데요.", "경위님, 기계는 거짓말 안 해요. 근데 그건 엉뚱한 기계예요."],
+  yoon: ["저, 저는 그게 무슨 뜻인지 모르겠어요…", "죄송해요, 제가 뭘 잘못 말한 건가요?"]
+},
+warnText: "경위, 지금 몇 번째 헛짚는 거야? 방송국 사람들 다 보고 있어.\n한 번만 더 기회 준다. 증거부터 다시 읽어.",
+finaleUi: { who: "서민재", ready: "서민재를 무너뜨릴 준비가 됐다.", notReady: "아직 그를 무너뜨릴 증거가 부족하다. 동기, 계획, 물증.",
+  introWho: "취조실 · 05:20", intro: "서민재가 변호사 옆에 앉아 팔짱을 끼고 있다. 창밖으로 눈이 그칠 기미가 없다.\n\n\"할 말 있으면 빨리 하시죠. 아침 방송 준비해야 하니까.\"",
+  scoff: "(서민재가 코웃음 친다.) 그걸로 뭘 증명하겠다는 겁니까?" },
+ranks: { S: "전설의 주파수", A: "베테랑 형사", B: "끈질긴 수사관", C: "아슬아슬한 진실", F: "놓쳐 버린 목소리" },
 
 intro: [
   "2026년 12월 7일 새벽. 서울에 첫눈이 내리고 있다.",
@@ -98,12 +120,16 @@ locs: [
 ev: {
   e_autopsy: { name: "검안 메모", tag: "법의학", body: "<p>후두부 함몰 골절. 둔기에 의한 단 한 번의 가격. 저항흔 없음.</p><p>사망 추정 시각: <b>01:50 ~ 02:50</b></p><p class='note'>검시관: \"체온만으론 못 좁혀요.\"</p>" },
   e_trophy: { name: "황동 트로피", tag: "흉기", body: "<p>황동 마이크 모양 트로피, 약 2.3kg. 받침에 혈흔, 몸체는 닦여 있음.</p><p>각인: <b>'2014. 3. 17 첫 전파 — 새벽 두 시의 편지'</b></p>" },
-  e_cue: { name: "오늘 밤 큐시트", tag: "문서", kind: "cue" },
+  e_cue: { name: "오늘 밤 큐시트", tag: "문서", body: `<table class="cue"><tbody>${[["02:00","오프닝 멘트 (생)",""],["02:04","M1 〈사월의 창〉","4'58\""],["02:09","M2 〈물고기자리〉","3'50\""],["02:13","CM","2'00\""],["02:15","청취자 전화 연결 — 부산 김지수 님","8'00\""],["02:23","M3 〈함박눈 오는 밤〉","3'55\""],["02:27","M4 〈칠월의 바다〉","4'02\""],["02:31","사연 낭독 (생)","6'00\""],["02:37","M5 〈그대 창가에〉","4'10\""]].map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join("")}</tbody></table><p class="note">연출: 서민재 · 선곡: 한도윤 (자필)</p>` },
   e_air: { name: "에어체크 녹음", tag: "녹음", kind: "air" },
   e_weather: { name: "기상 관측 기록", tag: "기록", body: "<p>기상청 서울 관측소.</p><ul><li>12/6(일): 종일 맑음, 강수 없음</li><li>12/7(월) 00:40: 눈 시작</li><li>02:00 기준 적설 1.2cm</li><li><b>비 관측 기록 없음</b></li></ul>" },
   e_phonelog: { name: "핫라인 착신 기록", tag: "기록", mono: ["STUDIO-B HOTLINE  02-3275-0937", "12/06 23:58  착신  (03:12)", "12/07 01:12  착신  (00:41)", "─── 01:13 ~ 02:51  착·발신 없음 ───", "12/07 02:52  착신  (경찰 회신)"], body: "<p class='note'>02:15 '전화 연결' 코너 시간대에 걸려 온 전화가 <b>한 통도 없다.</b></p>" },
   e_cctv: { name: "3층 복도 CCTV", tag: "영상", mono: ["[스튜디오 B 복도문]", "01:46  오하린  퇴실", "02:40  윤세아  입실 (커피)", "02:41  서민재  입실", "  ※ 01:46~02:40 출입 없음", "[부조정실 복도문]", "01:55  서민재  입실", "02:20  최강석  입실", "02:26  최강석  퇴실", "02:41  서민재  퇴실"], body: "<p class='note'>연결 방음문은 두 방 안쪽이라 사각지대.</p>" },
-  e_phone: { name: "피해자 휴대폰", tag: "소지품", kind: "phone" },
+  e_phone: { name: "피해자 휴대폰", tag: "소지품", body: `<div class="msgs">
+    <div class="msg"><small>01:30 오하린</small>책 얘기, 오늘 끝장 봐야겠어.</div>
+    <div class="msg"><small>01:40 메일 · 감사팀</small>12/9(수) 10:00 면담 확정. 협찬금 집행 내역 자료를 지참해 주시기 바랍니다.</div>
+    <div class="msg me"><small>01:58 → 민재 형</small>형 블라인드 왜 내렸어요? 답답하게.</div>
+    <div class="msg"><small>읽음 · 답장 없음</small>…</div></div>` },
   e_scarf: { name: "오하린의 스카프", tag: "소지품", body: "<p>회색 캐시미어 스카프, 'H.R.' 자수. 스튜디오 소파 위에서 발견.</p>" },
   e_cafe: { name: "카페 적립 기록", tag: "기록", mono: ["야간비행 · 회원 오하린", "02:12  아메리카노 (HOT)", "02:31  캐모마일 티"], body: "<p class='note'>오하린은 '01:46에 퇴근해 집에서 잤다'고 했다.</p>" },
   e_remote: { name: "블라인드 리모컨", tag: "물건", body: "<p>PD석 서랍 안에서 발견. 스튜디오 쪽에는 블라인드 스위치가 없다. <b>부조정실에서만</b> 내리고 올릴 수 있다.</p>" },
@@ -257,5 +283,120 @@ hints: {
   ]
 },
 
-finaleNeed: ["ev:e_ledger", "ev:e_wipes", "ev:e_alarm", "ev:e_console"]
-};
+finaleNeed: ["ev:e_ledger", "ev:e_wipes", "ev:e_alarm", "ev:e_console"],
+
+/* ───────── 에어체크 (파형 재생) ───────── */
+kinds: { air: (() => {
+  const AIR = [
+    {a:0,b:4,k:"live",tc:"02:00:05",l:"오프닝 (생방송)",t:"한도윤: \"새벽 두 시, 아직 잠들지 못한 당신에게. 〈새벽 두 시의 편지〉 한도윤입니다. 창밖을 한번 보세요. 첫눈이 오고 있어요. 올해 첫눈이네요. 오늘 밤 첫 곡은 제가 직접 골랐습니다.\""},
+    {a:4,b:9,k:"music",tc:"02:04:10",l:"M1 〈사월의 창〉",t:"(음악 4분 58초)"},
+    {a:9,b:13,k:"music",tc:"02:09:08",l:"M2 〈물고기자리〉",t:"(음악 3분 50초)"},
+    {a:13,b:15,k:"cm",tc:"02:13:00",l:"광고",t:"(광고 2분)"},
+    {a:15,b:23,k:"call",tc:"02:15:03",l:"청취자 전화 연결",t:"한도윤: \"부산의 김지수 님, 들리세요? 반가워요. …여긴 지금 비가 추적추적 와요. 이런 밤엔 우산보다 사람이 필요하죠.\"\n김지수: \"네, 부산도 비가 와요. 비 오는 날엔 꼭 이 방송을 들어요.\"\n(배경에 희미한 테이프 잡음)"},
+    {a:23,b:27,k:"music",tc:"02:23:05",l:"M3 〈함박눈 오는 밤〉",t:"(음악)"},
+    {a:27,b:31,k:"music",tc:"02:27:00",l:"M4 〈칠월의 바다〉",t:"(음악)"},
+    {a:31,b:31.6,k:"dead",tc:"02:31:10",l:"무음",t:"(4초간 무음. 사연 낭독이 있어야 할 자리)"},
+    {a:31.6,b:40,k:"fill",tc:"02:31:14",l:"비상 음악",t:"(방송 사고 대비용 연주곡이 반복된다)"}
+  ];
+  const AIRC = {live:"#a9dcec",music:"#7d6a9e",cm:"#6b5560",call:"#ffab98",dead:"#3a2430",fill:"#5a4a52"};
+  const $ = s => document.querySelector(s), E = () => window.ENGINE;
+  let airT = 0, raf = null, src = null;
+  function noise(k){
+    const G = E(); if(!G.snd()) return; const a = G.ac(); if(!a) return;
+    if(src){ try{ src.stop(); }catch(e){} }
+    const s = a.createBufferSource(); s.buffer = G.noiseBuf(a,2); s.loop = true;
+    const f = a.createBiquadFilter(); f.type = "bandpass"; f.frequency.value = {live:900,call:1400,music:500,cm:700,dead:100,fill:400}[k]; f.Q.value = k==="call"?4:1.2;
+    const g = a.createGain(); g.gain.value = k==="dead"?0:.25;
+    if(k==="live"||k==="call"){ const lfo = a.createOscillator(), lg = a.createGain(); lfo.frequency.value = 4.5; lg.gain.value = .2; lfo.connect(lg).connect(g.gain); lfo.start(); }
+    s.connect(f).connect(g).connect(a.destination); s.start(); src = s;
+    setTimeout(()=>{ if(src===s && !raf){ try{ s.stop(); }catch(e){} } }, 1600);
+  }
+  function stop(){ if(raf){ cancelAnimationFrame(raf); raf = null; } if(src){ try{ src.stop(); }catch(e){} src = null; } }
+  return {
+    wide: true,
+    html(){ return `<div class="air-fig" id="airFig"><canvas id="airCv"></canvas></div>
+      <div class="air-legend">${[["live","생방송"],["music","음악"],["call","전화 연결"],["cm","광고"],["fill","비상 음악"]].map(([k,l])=>`<span><i style="background:${AIRC[k]}"></i>${l}</span>`).join("")}</div>
+      <div class="row"><button class="btn sm" id="airPlay">재생</button><span class="small">파형을 눌러 원하는 구간을 들을 수 있다</span></div>
+      <div class="air-now" id="airNow"></div>`; },
+    init(){
+      const cv = $("#airCv"), fig = $("#airFig");
+      const draw = () => {
+        if(!cv.isConnected) return false;
+        const W = fig.clientWidth, H = fig.clientHeight, dpr = devicePixelRatio||1;
+        cv.width = W*dpr; cv.height = H*dpr; const x = cv.getContext("2d"); x.scale(dpr,dpr);
+        x.clearRect(0,0,W,H);
+        let seed = 7; const rnd = () => (seed = (seed*16807)%2147483647)/2147483647;
+        for(let px=0; px<W; px+=2){
+          const m = px/W*40, s = AIR.find(g=>m>=g.a && m<g.b) || AIR[AIR.length-1];
+          let amp = {live:.55,music:.8,cm:.6,call:.5,dead:.02,fill:.35}[s.k];
+          if(s.k==="live"||s.k==="call") amp *= (Math.sin(px*.21)*.5+.6)*(rnd()*.6+.5);
+          else amp *= rnd()*.35+.65;
+          const h = amp*(H-28)/2;
+          x.fillStyle = AIRC[s.k]; x.globalAlpha = m <= airT ? 1 : .55; x.fillRect(px, H/2-h-6, 1.5, h*2);
+        }
+        x.globalAlpha = 1; x.fillStyle = "#bba5ae"; x.font = "11px 'IBM Plex Mono',monospace";
+        [0,10,20,30,40].forEach(m=>{ const px = Math.min(W-34, m/40*W+3); x.fillText("02:"+String(m).padStart(2,"0"), px, H-4); });
+        const ph = airT/40*W; x.fillStyle = "#f4ebe8"; x.fillRect(ph-1,0,2,H-16);
+        return true;
+      };
+      new ResizeObserver(draw).observe(fig);
+      const show = () => { const s = AIR.find(g=>airT>=g.a && airT<g.b) || AIR[AIR.length-1]; $("#airNow").innerHTML = `<div class="tc">${s.tc} · ${s.l}</div><p>${s.t.replace(/\n/g,"<br>")}</p>`; draw(); return s; };
+      fig.onclick = ev => { const r = fig.getBoundingClientRect(); airT = (ev.clientX-r.left)/r.width*40; noise(show().k); };
+      $("#airPlay").onclick = () => {
+        if(raf){ stop(); $("#airPlay").textContent = "재생"; return; }
+        $("#airPlay").textContent = "정지"; let last = performance.now(), lastK = "";
+        const step = now => { if(!cv.isConnected){ stop(); return; } airT += (now-last)/1000*1.1; last = now; if(airT>=40){ airT = 40; stop(); $("#airPlay").textContent = "재생"; show(); return; }
+          const s = show(); if(s.k!==lastK){ lastK = s.k; noise(s.k); } raf = requestAnimationFrame(step); };
+        raf = requestAnimationFrame(step);
+      };
+      show();
+    },
+    stop
+  };
+})() },
+
+/* ───────── 지도: 방송국 단면도 ───────── */
+mapSVG(S, H){
+  let snow = "";
+  for(let i=0;i<46;i++){ const x = (i*137)%640, d = 6+(i%5)*2, r = 1+(i%3)*.6, ox = (i%2?8:-8);
+    snow += `<circle cx="${x}" cy="${(i*53)%320}" r="${r}" fill="#eef4f7" opacity="${.35+(i%4)*.15}">${H.reduce?"":`<animate attributeName="cy" from="-6" to="320" dur="${d}s" begin="-${(i*0.73)%d}s" repeatCount="indefinite"/><animate attributeName="cx" values="${x};${x+ox};${x}" dur="${d/2}s" repeatCount="indefinite"/>`}</circle>`; }
+  const floorY = {"5F":40,"4F":96,"3F":152,"2F":208,"1F":264,"B1":336};
+  let out = `<svg viewBox="0 0 640 400" role="img" aria-label="방송국 건물 단면도">
+    <defs><pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="8" stroke="#3a2430" stroke-width="3"/></pattern>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#140a10"/><stop offset="1" stop-color="#22141b"/></linearGradient></defs>
+    <rect width="640" height="400" fill="url(#sky)"/>
+    ${snow}
+    <rect x="0" y="322" width="640" height="78" fill="#120a0e"/>
+    <rect x="0" y="318" width="640" height="5" fill="#e9eef2" opacity=".85"/>
+    <rect x="96" y="22" width="488" height="300" fill="#2a1820" stroke="#55344a"/>
+    <rect x="96" y="330" width="488" height="62" fill="#22141b" stroke="#55344a"/>
+    <rect x="92" y="16" width="496" height="8" fill="#e9eef2" opacity=".85"/>
+    <line x1="520" y1="16" x2="520" y2="-4" stroke="#bba5ae" stroke-width="2"/><circle cx="520" cy="-2" r="3" fill="#ffab98"><animate attributeName="opacity" values="1;.2;1" dur="2.4s" repeatCount="indefinite"/></circle>`;
+  Object.entries(floorY).forEach(([f,y])=>{ out += `<text x="${f==="B1"?60:62}" y="${y+30}" fill="#8a7280" style="font:500 13px 'IBM Plex Mono',monospace">${f}</text>`; });
+  out += H.room("office",110,40,460) + H.room("trans",110,96,460)
+    + H.room("waiting",110,152,104) + H.room("studio",220,152,116) + H.room("control",342,152,116) + H.room("lounge",464,152,106)
+    + `<rect x="110" y="208" width="460" height="48" fill="url(#hatch)" stroke="#3a2430"/><text x="340" y="237" text-anchor="middle" fill="#8a7280" style="font:13px 'IBM Plex Sans KR',sans-serif">공개홀 · 공사 중</text>`
+    + H.room("lobby",110,264,460) + H.room("archive",110,336,460);
+  out += `<rect x="335" y="166" width="8" height="22" fill="${S.f.includes("knowDoor")?"#a9dcec":"#55344a"}" rx="1"><title>연결 방음문</title></rect>
+    <circle cx="282" cy="203" r="3" fill="#ffab98"/><text x="290" y="206" fill="#8a7280" style="font:10px 'IBM Plex Mono',monospace">CCTV</text>`;
+  return out + `</svg>`;
+},
+
+/* ───────── 메인 화면 표지: 눈 + 주파수 다이얼 ───────── */
+cover(x, W, H, t, st){
+  const rd = window.ENGINE && window.ENGINE.reduce;
+  if(!st.f){ st.f = Array.from({length:80}, ()=>({x:Math.random(), y:Math.random(), r:Math.random()*1.7+.4, s:Math.random()*.4+.15, w:Math.random()*6.28})); st.t0 = t; }
+  const g = x.createLinearGradient(0,0,0,H); g.addColorStop(0,"#2c1822"); g.addColorStop(1,"#160c11");
+  x.fillStyle = g; x.fillRect(0,0,W,H);
+  const pad = 22, base = H*.78, X = v => pad + (v-88)/20*(W-pad*2);
+  x.strokeStyle = "#55344a"; x.fillStyle = "#8a7280"; x.font = "11px 'IBM Plex Mono',monospace"; x.textAlign = "center";
+  for(let v=88; v<=108; v+=.5){ const big = v%2===0; x.lineWidth = big?1.4:1; x.beginPath(); x.moveTo(X(v), base); x.lineTo(X(v), base-(big?16:8)); x.stroke(); if(big) x.fillText(v, X(v), base+16); }
+  const el = (t - st.t0)/1000, target = 93.7;
+  const nd = rd ? target : target + (el < 3 ? (3-el)/3*6*Math.cos(el*2.2) : Math.sin(el*1.3)*.05);
+  x.fillStyle = "#ffab98"; x.fillRect(X(nd)-1, base-34, 2.5, 40);
+  x.fillStyle = "#a9dcec"; x.font = "500 12px 'IBM Plex Mono',monospace"; x.fillText(nd.toFixed(1)+" MHz", X(nd), base-42);
+  x.fillStyle = "#eef4f7";
+  st.f.forEach(f=>{ if(!rd){ f.y += f.s/H*2.4; f.w += .01; } if(f.y>1) f.y = 0; x.globalAlpha = .25+f.r/4; x.beginPath(); x.arc(((f.x*W + Math.sin(f.w)*12)%W+W)%W, f.y*H, f.r, 0, 6.283); x.fill(); });
+  x.globalAlpha = 1;
+}
+});
