@@ -232,6 +232,7 @@ tagline: "하루 두 번만 열리는 바닷길. 물이 닫힌 섬에서 사람�
 meta: "챕터 3개 · 1~2시간 · 용의자 4명",
 saveKey: "yeoul-tide-save-v1",
 lamp: "만조 05:20",
+clockCap: { 1: 590, 2: 595, 3: 775 },
 start: { min: 410, loc: "rocks", sus: "yeo" },
 theme: { bg:"#0e1a1f", bg2:"#152328", bg3:"#1d3036", line:"#2f4a50", line2:"#21363c", ink:"#eef3f1", mute:"#a3b8b6", dim:"#6f8785",
   ice:"#8fd6cc", ice2:"#5fb3a8", hot:"#ffc472", deep:"#08131a", hover:"#24414a", sel:"#1f4d4a", tint:"#1b2b33", lock:"#111d22", on:"#0b1316" },

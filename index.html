@@ -102,6 +102,12 @@ h3{font:700 17px var(--f-ui);margin:0}
 .room text{fill:var(--ink);font:500 13px var(--f-ui);pointer-events:none}
 .room.lock text{fill:var(--dim)}
 .room .dot{fill:var(--hot)}
+.room:focus{outline:none}.room:focus rect.r{stroke:var(--ice);stroke-width:3}
+.loc-nav{display:none;flex-wrap:wrap;gap:6px;margin-top:10px}
+.loc-b{min-height:40px;padding:6px 12px;border-radius:8px;border:1px solid var(--line);background:var(--bg2);font-size:14px;position:relative}
+.loc-b[aria-current=true]{border-color:var(--ice);background:var(--sel)}
+.loc-b:disabled{color:var(--dim);border-style:dashed;cursor:not-allowed}
+.loc-b.nw::after{content:"";position:absolute;top:5px;right:5px;width:6px;height:6px;border-radius:50%;background:var(--hot)}
 .loc-head{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
 .floor{font:500 13px var(--f-mono);color:var(--ice)}
 .loc-desc{font:16px/1.75 var(--f-story);color:var(--ink);margin:8px 0 18px}
@@ -225,7 +231,7 @@ h3{font:700 17px var(--f-ui);margin:0}
 #toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:60;background:var(--ice);color:var(--on);font-weight:500;padding:10px 18px;border-radius:999px;box-shadow:0 10px 30px rgba(0,0,0,.4);transition:opacity .3s,transform .3s;max-width:calc(100% - 32px)}
 #toast.off{opacity:0;transform:translate(-50%,10px);pointer-events:none}
 
-@media (max-width:860px){.scene,.notes{grid-template-columns:1fr}.sus-row{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:860px){.scene,.notes{grid-template-columns:1fr}.loc-nav{display:flex}.sus-row{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:600px){
   h2{font-size:26px}.bar-ch{font-size:16px;flex-basis:100%;order:3}.lamp{display:none}
   .md{padding:18px}.md .txt{font-size:16px}.prof .av{width:56px;height:56px;font-size:26px}
@@ -301,7 +307,7 @@ function cond(c){
 }
 const all = a => (a||[]).every(cond);
 const fmt = m => String(Math.floor(m/60)%24).padStart(2,"0")+":"+String(m%60).padStart(2,"0");
-const tick = n => { S.min += n; };
+const tick = n => { const cap = C.clockCap && C.clockCap[S.ch]; S.min = cap ? Math.min(S.min + n, Math.max(cap, S.min)) : S.min + n; };
 
 /* ── 사운드 (WebAudio로 생성) ── */
 let AC = null, amb = null;
@@ -422,7 +428,9 @@ function vScene(){
     const k = L.id+"."+s.id, done = S.seen.includes(k), lk = !all(s.req);
     return `<button class="spot ${lk?"lk":done?"done":"new"}" data-spot="${s.id}"><span class="mk"></span><span>${s.label}</span><span class="st">${lk?"잠김":done?"조사함":"새 단서"}</span></button>`;
   }).join("");
-  return `<div class="scene"><div class="map">${mapSVG()}</div>
+  const nav = C.locs.map(l=>{ const open = all(l.show), fr = open && l.spots.some(s=>all(s.show) && !S.seen.includes(l.id+"."+s.id) && all(s.req));
+    return `<button class="loc-b${fr?" nw":""}" data-locbtn="${l.id}" aria-current="${l.id===S.loc}" ${open?"":"disabled"}>${open?l.name:"잠김"}</button>`; }).join("");
+  return `<div class="scene"><div><div class="map">${mapSVG()}</div><nav class="loc-nav" aria-label="장소 이동">${nav}</nav></div>
     <div><div class="loc-head"><h2>${L.name}</h2><span class="floor">${L.floor}</span></div>
     <p class="loc-desc">${L.desc}</p><div class="spots">${spots}</div></div></div>`;
 }
@@ -533,6 +541,7 @@ function vNote(){
 $("#main").addEventListener("click", e => {
   const t = e.target.closest("button"); if(!t) return;
   if(t.dataset.spot) doSpot(t.dataset.spot);
+  else if(t.dataset.locbtn){ S.loc = t.dataset.locbtn; render(); }
   else if(t.dataset.sus){ S.sus = t.dataset.sus; render(); }
   else if(t.dataset.press) press(t.dataset.press);
   else if(t.dataset.present) present(t.dataset.present);

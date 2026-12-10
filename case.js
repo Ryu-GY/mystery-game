@@ -9,6 +9,7 @@ tagline: "첫눈 내리는 새벽, 생방송 도중 숨진 라디오 DJ. 수만 
 meta: "챕터 3개 · 1~2시간 · 용의자 4명",
 saveKey: "dawn937-save-v1",
 lamp: "ON AIR",
+clockCap: { 1: 265, 2: 290, 3: 310 },
 start: { min: 190, loc: "studio", sus: "seo" },
 theme: { bg:"#1f1218", bg2:"#2a1820", bg3:"#38212c", line:"#55344a", line2:"#3b2531", ink:"#f4ebe8", mute:"#bba5ae", dim:"#8a7280",
   ice:"#a9dcec", ice2:"#6fb6cf", hot:"#ffab98", deep:"#150b10", hover:"#4a2b3a", sel:"#2f4a57", tint:"#2c2a35", lock:"#24151c", on:"#1a1016" },
