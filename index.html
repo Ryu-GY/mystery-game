@@ -278,6 +278,7 @@ h3{font:700 17px var(--f-ui);margin:0}
 <script src="case2.js"></script>
 <script src="case3.js"></script>
 <script src="case4.js"></script>
+<script src="case5.js"></script>
 <script>
 {
 const CASES = window.CASES || [];
@@ -285,7 +286,7 @@ let C = null;
 const $ = s => document.querySelector(s);
 const TABS = [["scene","현장"],["talk","심문"],["ev","증거"],["tl","타임라인"],["note","수사 노트"]];
 const THEME_KEYS = ["bg","bg2","bg3","line","line2","ink","mute","dim","ice","ice2","hot","deep","hover","sel","tint","lock","on"];
-const fresh = () => ({ch:1, ev:[], nw:[], f:[], brk:[], pr:[], seen:[], cred:5, miss:0, warn:0, cp:0, min:C.start.min, loc:C.start.loc, tab:"scene", sus:C.start.sus, fin:0, play:0, done:false});
+const fresh = () => ({ch:1, ev:[], nw:[], f:[], brk:[], pr:[], seen:[], cred:C.cred||5, miss:0, warn:0, cp:0, min:C.start.min, loc:C.start.loc, tab:"scene", sus:C.start.sus, fin:0, play:0, done:false});
 let S = null, snd = false;
 
 /* ── 저장 (사건마다 따로) ── */
@@ -536,7 +537,7 @@ function vNote(){
   return `<div class="notes"><div class="card"><div class="small">${ch.title}</div><p class="goal">${ch.goal}</p>
     <div class="stats"><div><b>${S.ev.length}</b>증거</div><div><b>${S.brk.length}/${totalBrk}</b>모순 입증</div><div><b>${S.miss}</b>헛짚음</div></div>
     ${action}</div>
-    <div class="card"><h3>막혔을 때</h3><p class="small">다음에 할 일을 귀띔해 준다. ${C.hintCost?"이 사건에선 새 힌트를 볼 때마다 헛짚음 1회로 기록된다.":"써도 불이익은 없다."}</p><button class="btn sm" id="bHint">힌트 보기</button><div id="hintBox"></div>
+    <div class="card"><h3>막혔을 때</h3><p class="small">다음에 할 일을 귀띔해 준다. ${C.hintCost?`이 사건에선 새 힌트를 볼 때마다 헛짚음 ${C.hintCost===true?1:C.hintCost}회로 기록된다.`:"써도 불이익은 없다."}</p><button class="btn sm" id="bHint">힌트 보기</button><div id="hintBox"></div>
     <hr style="border:0;border-top:1px solid var(--line);margin:20px 0">
     <h3>처음부터 다시</h3><p class="small">저장된 진행 상황이 사라진다.</p><button class="btn sm" id="bReset">사건 초기화</button></div></div>`;
 }
@@ -551,7 +552,7 @@ $("#main").addEventListener("click", e => {
   else if(t.dataset.present) present(t.dataset.present);
   else if(t.dataset.ev) showEv(t.dataset.ev);
   else if(t.id==="bHint"){ const h = C.hints[S.ch].find(x=>cond(x[0]));
-    if(C.hintCost){ S.hints = S.hints || []; if(!S.hints.includes(h[1])){ S.hints.push(h[1]); S.miss++; save(); render(); } }
+    if(C.hintCost){ S.hints = S.hints || []; if(!S.hints.includes(h[1])){ S.hints.push(h[1]); S.miss += C.hintCost===true ? 1 : C.hintCost; save(); render(); } }
     $("#hintBox").innerHTML = `<div class="hint">${h[1]}</div>`; }
   else if(t.id==="bCp") checkpoint();
   else if(t.id==="bFin") finale();
